@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.10.0 - 2026-12-05
+- **Compatible con Foundry v14** (probado en 14.371 y en 13.351 con MoSh 0.6.1): compendios, hojas, tiradas, combate automatizado, heridas con sus efectos, parches, generador de personajes, modo oscuro y accesibilidad.
+- **Tablas del sistema otra vez en español en v14**: con Babele 2.9 los resultados de las tablas (heridas, pánico, muerte, averías…) salían en inglés. Ahora el módulo los traduce con su propio conversor, que funciona igual en Babele 2.7 (v13) y 2.9 (v14).
+- La salvación de muerte «en secreto» usa el modo de mensaje nuevo de v14 (sin avisos de API obsoleta) y el de siempre en v13.
+- Recuerda: Babele necesita **libWrapper**; Foundry lo instala con él, pero hay que activarlo también en el mundo.
+
 ## 1.9.2 - 2026-10-31
 - **Elección de habilidades: arreglado el «baile» de la ventana.** La causa real era el ancho: el diálogo se ajustaba al texto de la descripción y saltaba de estrecho a ancho al pasar el cursor, moviendo las opciones bajo el puntero (la v1.9.1 solo había fijado el alto). Ahora el ancho (hasta 780 px) y el alto son fijos y las opciones no se mueven.
 - **Modo oscuro: casillas y puntos de elección bien visibles.** Los puntos (p. ej. al elegir característica para una tirada) y las casillas (ajustes de Accesibilidad…) se dibujan con borde claro y, al marcarlos, un punto o relleno blanco; antes apenas se distinguía el marcado del desmarcado.

@@ -107,7 +107,9 @@ async function salvacionMuerte(actor, motivo = "") {
 async function tirarMuerte(actor, secreta) {
   if (!actor) return;
   const tabla = game.settings.get("mosh", "table1eDeath");
-  if (secreta) return (await buscarTabla(tabla))?.draw({ rollMode: CONST.DICE_ROLL_MODES.BLIND });
+  // v14 cambia rollMode por messageMode ("blind"); v13 solo entiende rollMode
+  const oculta = game.release.generation >= 14 ? { messageMode: "blind" } : { rollMode: "blindroll" };
+  if (secreta) return (await buscarTabla(tabla))?.draw(oculta);
   return actor.rollTable(tabla, "", "low", true, false, null, null);
 }
 async function buscarTabla(id) {

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/ManuRomera"><img alt="Manu Romera · Digital RPG Design" src="https://raw.githubusercontent.com/ManuRomera/ManuRomera/main/badges/mr-firma.svg" height="28"></a>
   <a href="https://github.com/ManuRomera/mr-mothership-es/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ManuRomera/mr-mothership-es?style=for-the-badge&color=78e696&label=release"></a>
-  <img alt="Foundry VTT v13" src="https://img.shields.io/badge/Foundry%20VTT-v13-57d8c8?style=for-the-badge">
+  <img alt="Foundry VTT v13 · v14" src="https://img.shields.io/badge/Foundry%20VTT-v13%20%C2%B7%20v14-57d8c8?style=for-the-badge">
   <a href="https://github.com/ManuRomera/mr-mothership-es/releases"><img alt="Downloads" src="https://raw.githubusercontent.com/ManuRomera/ManuRomera/main/badges/descargas/mr-mothership-es.svg"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-2b3245?style=for-the-badge"></a>
 </p>
@@ -16,7 +16,7 @@
 
 ## ⚡ Instalación en 10 segundos
 
-Necesitas el sistema **MoSh – Unofficial Mothership** (`mosh`) y el módulo **Babele**. En Foundry: **Add-on Modules → Install Module → Manifest URL**, pega:
+Necesitas el sistema **MoSh – Unofficial Mothership** (`mosh`) y el módulo **Babele** (con **libWrapper**, que se instala con él; activa los dos en el mundo). Funciona en Foundry **v13 y v14**. En Foundry: **Add-on Modules → Install Module → Manifest URL**, pega:
 
 ```
 https://github.com/ManuRomera/mr-mothership-es/releases/latest/download/module.json

@@ -1,6 +1,11 @@
 {
  "label": "Tablas (1e)",
- "mapping": {},
+ "mapping": {
+  "results": {
+   "path": "results",
+   "converter": "mrResultados"
+  }
+ },
  "entries": {
   "BsfdIl7CJNs1PViS": {
    "name": "Salvación de bancarrota",

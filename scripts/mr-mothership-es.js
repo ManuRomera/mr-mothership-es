@@ -5,6 +5,14 @@ let patrones = [];
 
 // Babele: traduce los compendios del sistema sin tocar sus datos
 Hooks.once("babele.init", babele => {
+  // Resultados de tabla con su texto en español. Babele 2.9 (v14) ya no acepta el texto
+  // plano en su conversor por defecto; este vale igual en 2.7 (v13) y 2.9.
+  babele.registerConverters({
+    mrResultados: (results, tr) => !Array.isArray(results) || !tr ? results : results.map(r => {
+      const es = tr[r._id] ?? tr[`${r.range?.[0]}-${r.range?.[1]}`];
+      return typeof es === "string" ? {...r, description: es} : r;
+    })
+  });
   babele.register({module: ID, lang: "es", dir: "compendium"});
 });
 

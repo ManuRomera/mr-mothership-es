@@ -114,7 +114,7 @@ for f in sorted(SRC.glob('pack.*.json')):
             if nuevo != cmd: e['command'] = nuevo
         ent[i] = e
     base, ed = pack.rsplit('_', 1)
-    json.dump({'label': f'{ETIQ[base]} ({ed})', 'mapping': {'description': 'system.description'} if base in ('conditions', 'items_maintenance') else {}, 'entries': ent},
+    json.dump({'label': f'{ETIQ[base]} ({ed})', 'mapping': {'description': 'system.description'} if base in ('conditions', 'items_maintenance') else ({'results': {'path': 'results', 'converter': 'mrResultados'}} if base == 'rolltables' else {}), 'entries': ent},
               open(R/f'compendium/mosh.{pack}.json', 'w'), ensure_ascii=False, indent=1)
     print(pack, len(ent), '/', len(orig))
 json.dump({'literales': lit, 'patrones': patrones}, open(R/'lang/literales.json', 'w'), ensure_ascii=False, indent=1)

@@ -1,6 +1,11 @@
 {
  "label": "Tablas (0e)",
- "mapping": {},
+ "mapping": {
+  "results": {
+   "path": "results",
+   "converter": "mrResultados"
+  }
+ },
  "entries": {
   "cZOHlhEJcYGZsQBM": {
    "name": "Salvación de Muerte",
