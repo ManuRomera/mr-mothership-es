@@ -1,5 +1,6 @@
 // Automatismos de combate según la Guía de supervivencia (cap. 20, 26-29 y 32). Cada bloque se activa en Ajustes del módulo.
 // Las tarjetas usan el mismo marcado que las del sistema (.mosh .rollcontainer) para verse igual en el chat.
+import { validarPeticion } from "./permisos.js";
 const ID = "mr-mothership-es";
 const SIS = "systems/mosh/images/icons/ui";
 const COBERTURA = { insignificant: { pa: 5, rd: 0, nombre: "insignificante" }, light: { pa: 10, rd: 0, nombre: "ligera" }, heavy: { pa: 20, rd: 5, nombre: "pesada" } };
@@ -243,10 +244,13 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   if (game.system?.id !== "mosh") return;
-  game.socket.on(`module.${ID}`, async m => {
-    if (!ACCIONES[m?.accion] || !soyGM()) return;
+  game.socket.on(`module.${ID}`, async (m, remitente) => {
+    if (!m?.accion || !soyGM()) return;
+    const usuario = game.users.get(remitente), datos = validarPeticion(m.accion, m.datos); // el remitente lo añade Foundry
+    if (!usuario || datos === undefined) return console.warn(`${ID} | petición no permitida de ${usuario?.name ?? "desconocido"}`, m);
     const actor = await fromUuid(m.uuid);
-    if (actor) await ACCIONES[m.accion](actor, m.datos);
+    if (!(actor instanceof Actor) || actor.pack) return;
+    await ACCIONES[m.accion](actor, m.accion === "miedo" ? esc(datos) : datos);
   });
   const mod = game.modules.get(ID);
   mod.api = Object.assign(mod.api ?? {}, { aplicarDanio: aplicar, chequeo });

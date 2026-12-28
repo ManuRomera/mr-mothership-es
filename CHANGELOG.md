@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.10.1 - 2026-12-28
+- **Seguridad: los permisos de la mesa ya no se pueden saltar.** Un jugador con conocimientos técnicos podía cambiar datos de cualquier personaje a través del Guardián. Ahora solo se aplica lo que hacen los botones del combate: daño, Estrés de los aliados cercanos, salvación de Miedo y marcar una herida tratada o un fuego apagado. Nada cambia en la forma de jugar.
+
 ## 1.10.0 - 2026-12-05
 - **Compatible con Foundry v14** (probado en 14.371 y en 13.351 con MoSh 0.6.1): compendios, hojas, tiradas, combate automatizado, heridas con sus efectos, parches, generador de personajes, modo oscuro y accesibilidad.
 - **Tablas del sistema otra vez en español en v14**: con Babele 2.9 los resultados de las tablas (heridas, pánico, muerte, averías…) salían en inglés. Ahora el módulo los traduce con su propio conversor, que funciona igual en Babele 2.7 (v13) y 2.9 (v14).
